@@ -31,30 +31,14 @@ import rp7 from './Gallery/rp7.png'
 import rp8 from './Gallery/rp8.png'
 import rp9 from './Gallery/rp9.png'
 
-let cr = [cr1, cr2, cr3]
-let mic = [mic2, mic3, mic4, mic5]
-let rp = [rp0, rp1, rp2, rp3, rp4, rp5, rp6, rp7, rp8, rp9]
+const cr = [cr1, cr2, cr3]
+const mic = [mic2, mic3, mic4, mic5]
+const rp = [rp0, rp1, rp2, rp3, rp4, rp5, rp6, rp7, rp8, rp9]
 
 export {
-    image_Atlassian,
-    image_Java,
-    image_Javascript,
-    image_Node,
-    image_Php,
-    image_React,
-    image_Redux,
-    image_Sass,
-    image_Three,
-
-    image_Aleksandr,
-    image_Martina,
-    image_Dmitri,
-    image_Anna,
-
-    gif_taiji_spinner,
-
-    cr,
-    mic,
-    rp
-
+  image_Atlassian, image_Java, image_Javascript, image_Node, image_Php,
+  image_React, image_Redux, image_Sass, image_Three,
+  image_Aleksandr, image_Martina, image_Dmitri, image_Anna,
+  gif_taiji_spinner,
+  cr, mic, rp,
 }
