@@ -13,14 +13,16 @@ export default class Header extends Component {
     }
 
     componentDidUpdate(prevProps, prevState) {
-        prevProps !== this.props
-            ? this.setState({
+        if (prevProps.toggle !== this.props.toggle || prevProps.selected !== this.props.selected) {
+            this.setState({
                 toggle: this.props.toggle,
                 selected: this.props.selected
             })
-            : ""
+        }
         const x = document.getElementsByClassName("contentParent")[0]
-        !this.state.toggle ? x.setAttribute("class", "blur0 contentParent") : x.setAttribute("class", "blur30 contentParent")
+        if (x) {
+            !this.state.toggle ? x.setAttribute("class", "blur0 contentParent") : x.setAttribute("class", "blur30 contentParent")
+        }
     }
 
     onClick = () => {

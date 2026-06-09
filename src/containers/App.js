@@ -22,17 +22,12 @@ export default class App extends Component {
     }
 
     parser = (content) => {
-        return new Promise((resolve, reject) => {
-            import('../contentData/' + content + '.json')
-                .then((i) => {
-                    resolve(i)
-                })
-        })
+        return import('../contentData/' + content + '.json')
     }
 
     onClick = (e) => {
         e.preventDefault()
-        const html = e.target.innerHTML
+        const html = e.currentTarget.textContent.trim()
         this.parser(html.toLowerCase()).then((i) => {
             if (html !== this.state.onClickValue) {
                 this.setState({

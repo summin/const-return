@@ -8,17 +8,17 @@ export default ({ ...props }) => {
     const [imgF, setimgF] = useState(0)
 
     const onClick = (e) => {
-        const order = e.currentTarget.attributes[0].value
+        const order = e.currentTarget.getAttribute("data-direction")
         order == "right" && setimgF(!(imgF === props.src.length-1) ? imgF + 1 : 0)
         order == "left" && setimgF(!(imgF == 0) ? imgF - 1 : props.src.length-1)
     }
     return (
         <Fragment>
             <div className="gallery-slider">
-                <div onClick={onClick} value="left" className="arrow left">
+                <div onClick={onClick} data-direction="left" className="arrow left">
                     <FontAwesomeIcon className="fa-5x" icon={faCaretLeft}/>
                 </div>
-                <div onClick={onClick} value="right" className="arrow right">
+                <div onClick={onClick} data-direction="right" className="arrow right">
                     <FontAwesomeIcon className="fa-5x" icon={faCaretRight}/>
                 </div>
                 <img src={props.src[imgF]} />

@@ -4,9 +4,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 export default class RightSideNav extends Component {
 
+    state = { toggleAccount: false }
+
     onClickAccount = (e) => {
         e.preventDefault()
-        this.setState({ toggleAccount: !this.state.toggle })
+        this.setState({ toggleAccount: !this.state.toggleAccount })
     }
 
 

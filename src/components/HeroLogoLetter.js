@@ -37,13 +37,12 @@ export default ({ ...props }) => {
     }
 
     useEffect(() => {
-        const animate = (animated) => {
+        let run;
+        const animate = () => {
             const elem = document.getElementsByClassName('h ' + props.counter)[0]
-            let a = 1, b = 1, counter = 2;
-            let run = setInterval(() => {
-                console.log("a")
+            let b = 1, counter = 2;
+            run = setInterval(() => {
                 ++b
-                a = b / 10
                 counter = (counter * 2) / 1.9
                 if (counter > 10000000) {
                     clearInterval(run)
@@ -52,12 +51,10 @@ export default ({ ...props }) => {
                     zoom = "in"
                     elem.style[side1] = counter / 300 + 'px'
                     elem.style[side2] = counter / 300 + 'px'
-                    // elem.style.filter = 'blur(' + counter + 'px)'
                 }
                 else {
                     elem.style[side1] = counter + 'px'
                     elem.style[side2] = counter + 'px'
-                    // elem.style.filter = 'blur(' + counter + 'px)'
                 }
 
                 let x;
@@ -68,12 +65,13 @@ export default ({ ...props }) => {
                     elem.style.fontSize = -b / x + 100 + '%'
             }, (Math.random() + 1) * 10)
         }
-        props.animate <= 1 && props.animated ? animate() : "";
+        props.animate <= 1 && props.animated ? animate() : null;
         return () => {
+            clearInterval(run)
             const elem = document.getElementsByClassName('h ' + props.counter)[0]
-            elem.style.zIndex = -10
+            if (elem) elem.style.zIndex = -10
         };
-    })
+    }, [props.animate, props.animated])
     return (
 
         <span

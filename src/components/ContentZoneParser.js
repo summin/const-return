@@ -1,7 +1,6 @@
 import React, { Fragment, useEffect } from 'react';
 import ContentElement from './ContentElement'
 import PropTypes from 'prop-types'
-import cuid from 'cuid'
 
 export default ({ ...props }) => {
 
@@ -22,7 +21,7 @@ export default ({ ...props }) => {
 
     const zoneParser = () => {
         let content = [];
-        for (let i = 0; i <= Object.keys(props).length; ++i)
+        for (let i = 0; i < Object.keys(props).length; ++i)
             if (props['zone-' + i]) {
                 const zone = props['zone-' + i]
                 content.push(
@@ -41,7 +40,7 @@ export default ({ ...props }) => {
     }
 
     return (
-        <Fragment key={cuid()}>
+        <Fragment>
             {zoneParser()}
         </Fragment>
     );
